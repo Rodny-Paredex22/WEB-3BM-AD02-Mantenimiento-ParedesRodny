@@ -1,0 +1,20 @@
+@model MagnaTaller.Web.Datos.Modelos.Mantenimiento
+@{
+    ViewData["Title"] = "Registrar Mantenimiento";
+}
+
+<div class="card card-magna shadow-sm">
+    <div class="card-header bg-white py-3">
+        <h4 class="mb-0 fw-bold">Registrar Nuevo Mantenimiento</h4>
+    </div>
+    <div class="card-body">
+        <form asp-action="Crear" method="post">
+            @Html.AntiForgeryToken()
+            <partial name="_Formulario" model="Model" />
+            <div class="mt-4 d-flex gap-2">
+                <button type="submit" class="btn btn-naranja fw-semibold px-4">Guardar</button>
+                <a asp-action="Index" class="btn btn-outline-secondary">Cancelar</a>
+            </div>
+        </form>
+    </div>
+</div>

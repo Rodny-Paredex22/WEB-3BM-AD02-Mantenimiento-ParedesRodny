@@ -1,0 +1,61 @@
+﻿<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - MagnaTaller</title>
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <style>
+        /* PALETA OFICIAL AD01 MAGNATALLER */
+        :root {
+            --mt-carbon: #1f2428;
+            --mt-acero: #4e5561;
+            --mt-gris: #f4f6f8;
+            --mt-naranja: #e65c00;
+        }
+        body { background-color: var(--mt-gris); color: var(--mt-carbon); }
+        .navbar-magna { background-color: var(--mt-carbon); border-bottom: 3px solid var(--mt-naranja); }
+        .btn-naranja { background-color: var(--mt-naranja); color: #fff; border: none; }
+        .btn-naranja:hover { background-color: #cc5200; color: #fff; }
+        .card-magna { border-top: 4px solid var(--mt-naranja); border-radius: 8px; }
+        .thead-magna { background-color: var(--mt-acero); color: #fff; }
+    </style>
+</head>
+<body class="d-flex flex-column min-vh-100">
+    <header>
+        <nav class="navbar navbar-expand-lg navbar-dark navbar-magna shadow-sm">
+            <div class="container">
+                <a class="navbar-brand fw-bold" asp-controller="Mantenimientos" asp-action="Index">
+                    <span style="color:#e65c00;">Magna</span>Taller
+                </a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menuMagna">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="collapse navbar-collapse" id="menuMagna">
+                    <ul class="navbar-nav me-auto">
+                        <li class="nav-item">
+                            <a class="nav-link active" asp-controller="Mantenimientos" asp-action="Index">Mantenimientos</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" asp-controller="Mantenimientos" asp-action="Crear">Nuevo Registro</a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main class="container my-4 flex-grow-1">
+        @RenderBody()
+    </main>
+
+    <footer class="py-3 text-center text-white-50" style="background-color:#1f2428;">
+        <div class="container small">
+            MagnaTaller &copy; 2026 - Programación Web 1 (AD02)
+        </div>
+    </footer>
+
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>
